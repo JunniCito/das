@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Para mi Amor ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <audio id="bgMusic" loop>
+        <source src="musica1.mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="heartRainContainer"></div>
+
+    <div class="main-card glass-effect fade-entrance" id="app">
+        
+        <div class="mute-btn" id="muteBtn" onclick="toggleMute()">
+            <i class="fa-solid fa-volume-xmark"></i>
+        </div>
+
+        <div id="screen-login" class="screen active">
+            <div class="main-icon animate-pulse">❤️</div>
+            <h1>Acceso Exclusivo</h1>
+            <p class="subtitle">Solo para el amor de mi vida</p>
+            
+            <div class="form-grid">
+                <div class="input-group">
+                    <label>Tu Nombre:</label>
+                    <input type="text" id="inputName" placeholder="Tu nombre..." autocomplete="off">
+                </div>
+                
+                <div class="input-group">
+                    <label>DNI:</label>
+                    <input type="number" id="inputDNI" placeholder="Tu número...">
+                </div>
+
+                <div class="input-group">
+                    <label>Fecha Especial:</label>
+                    <input type="date" id="inputDate">
+                </div>
+
+                <div class="input-group">
+                    <label>Nombre de tu Novio:</label>
+                    <input type="text" id="inputBfName">
+                </div>
+
+                <div class="input-group full-width">
+                    <label>¿Qué es lo que más te gusta de él?</label>
+                    <input type="text" id="inputLove" placeholder="Escribe aquí...">
+                </div>
+            </div>
+
+            <p id="errorMsg" class="error-text">⚠️ Amor, llena los datos porfis ❤️</p>
+            <button class="btn-primary smooth-hover" onclick="attemptLogin()">Ingresar</button>
+        </div>
+
+        <div id="screen-welcome" class="screen">
+            <div class="main-icon">🌹</div>
+            <h2 class="animate-up delay-1">Hola, <span id="displayName" class="script-font"></span></h2>
+            <div class="welcome-message">
+                <p class="animate-up delay-2">Te mereces todo lo bonito del mundo.</p>
+                <p class="animate-up delay-3">Te preparé esta pequeña sorpresa.</p>
+                <div class="highlight-box animate-up delay-4">
+                    Completa los 4 retos para ver tu regalo.
+                </div>
+            </div>
+            <button class="btn-primary mt-30 smooth-hover animate-up delay-5" onclick="goToRules()">
+                Ver las reglas <i class="fa-solid fa-arrow-right"></i>
+            </button>
+        </div>
+
+        <div id="screen-rules" class="screen">
+            <h2>📜 Las Reglas</h2>
+            <ul class="rules-list">
+                <li><i class="fa-solid fa-1"></i> Completa los 4 juegos.</li>
+                <li><i class="fa-solid fa-2"></i> Se abrirán en otra pestaña.</li>
+                <li><i class="fa-solid fa-3"></i> Vuelve aquí al terminar.</li>
+                <li><i class="fa-solid fa-gift"></i> ¡Recibe tu premio!</li>
+            </ul>
+            <button class="btn-primary mt-30 smooth-hover" onclick="goToGames()">¡Jugar!</button>
+        </div>
+
+        <div id="screen-games" class="screen">
+            <h3>Tu Progreso ❤️</h3>
+            <div class="progress-track">
+                <div class="progress-fill" id="progressBar"></div>
+            </div>
+            <p id="progressText">0% Completado</p>
+            
+            <div class="games-grid">
+                
+                <a href="https://kahoot.it/challenge/03845933?challenge-id=264876a5-0660-4e6f-ab25-8d2863bdb77a_1769709903470" target="_blank" class="game-card smooth-hover" id="game1" onclick="markGame(1)">
+                    <div class="icon-box"><i class="fa-solid fa-question"></i></div>
+                    <span>Kahoot</span>
+                    <div class="status-check"><i class="fa-solid fa-check"></i></div>
+                </a>
+
+                <a href="https://puzzel.org/es/jigsaw/play?p=-Ok9vFbj3gwMcaa4wRXI" target="_blank" class="game-card smooth-hover" id="game2" onclick="markGame(2)">
+                    <div class="icon-box"><i class="fa-solid fa-puzzle-piece"></i></div>
+                    <span>Rompecabeza</span>
+                    <div class="status-check"><i class="fa-solid fa-check"></i></div>
+                </a>
+
+                <a href="http://www.educima.com/wordsearches/mi_amor-022eb6469584a297e0f0483c5c5b0d21" target="_blank" class="game-card smooth-hover" id="game3" onclick="markGame(3)">
+                    <div class="icon-box"><i class="fa-solid fa-font"></i></div>
+                    <span>Sopa Letras</span>
+                    <div class="status-check"><i class="fa-solid fa-check"></i></div>
+                </a>
+
+                <a href="http://www.educima.com/crosswords/te_amo-dfe486fab3f9b4ab2db519bcd350c6f2" target="_blank" class="game-card smooth-hover" id="game4" onclick="markGame(4)">
+                    <div class="icon-box"><i class="fa-solid fa-border-all"></i></div>
+                    <span>Crucigrama</span>
+                    <div class="status-check"><i class="fa-solid fa-check"></i></div>
+                </a>
+
+            </div>
+        </div>
+
+        <div id="screen-box" class="screen">
+            <h2>✨ ¡Sorpresa Desbloqueada! ✨</h2>
+            <p>Toca la caja para abrirla...</p>
+            
+            <div class="gift-container" onclick="openGift()">
+                <div class="gift-box animate-bounce">
+                    <div class="gift-lid"></div>
+                    <div class="gift-bow"></div>
+                </div>
+            </div>
+        </div>
+
+        <div id="screen-final" class="screen">
+            <h1 class="animate-pop">¡NOS VAMOS A NEW YORK! 🗽</h1>
+            
+            <div class="polaroid animate-drop">
+                <img src="imagen1.jpg" alt="Nuestro Viaje" onerror="this.src='https://via.placeholder.com/400x300?text=Carga+tu+imagen1.jpg'">
+                <div class="caption">Próxima parada: Cumplir sueños juntos ❤️</div>
+            </div>
+            
+            <p class="love-note">Te amo más de lo que las palabras pueden decir.</p>
+            <button class="btn-secondary smooth-hover" onclick="resetAll()">Reiniciar Historia</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

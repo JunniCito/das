@@ -1,0 +1,146 @@
+/* --- CONFIGURACIÓN BASE --- */
+:root {
+    --primary: #e84393;       /* Rosa intenso */
+    --primary-dark: #d63031;  /* Rojo Pasión */
+    --accent: #00b894;        /* Verde éxito */
+    --bg-gradient: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 50%, #ffdde1 100%);
+    --glass: rgba(255, 255, 255, 0.95);
+    --text-color: #2d3436;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: var(--bg-gradient);
+    background-size: 400% 400%;
+    animation: gradientMove 15s ease infinite;
+    overflow: hidden; 
+    color: var(--text-color);
+}
+
+@keyframes gradientMove { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+
+/* --- CONTENEDOR PRINCIPAL --- */
+.main-card {
+    width: 90%;
+    max-width: 480px;
+    background: var(--glass);
+    border-radius: 25px;
+    padding: 30px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+    text-align: center;
+    position: relative;
+    z-index: 100;
+    border: 1px solid rgba(255,255,255,0.8);
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+/* --- FORMULARIO (RESPONSIVE) --- */
+.form-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 15px; text-align: left; margin-bottom: 20px;
+}
+@media (max-width: 480px) {
+    .form-grid { grid-template-columns: 1fr; }
+    .input-group.full-width { grid-column: auto; }
+}
+
+.input-group label { font-size: 0.85rem; font-weight: 600; color: #555; margin-bottom: 5px; display: block; }
+input {
+    width: 100%; padding: 12px; border: 2px solid #ddd; border-radius: 12px;
+    font-size: 1rem; box-sizing: border-box; outline: none; transition: 0.3s;
+    font-family: 'Poppins', sans-serif;
+}
+input:focus { border-color: var(--primary); background: #fff5f7; }
+
+/* --- BOTONES --- */
+.btn-primary {
+    background: linear-gradient(to right, var(--primary), var(--primary-dark));
+    color: white; border: none; padding: 14px 30px; border-radius: 50px;
+    font-size: 1.1rem; font-weight: 600; cursor: pointer; width: 100%;
+    margin-top: 15px; box-shadow: 0 5px 15px rgba(232, 67, 147, 0.3);
+    transition: transform 0.2s;
+}
+.smooth-hover:hover { transform: translateY(-2px); }
+.btn-secondary {
+    background: transparent; border: 2px solid #ccc; color: #777;
+    padding: 10px 25px; border-radius: 50px; margin-top: 20px; cursor: pointer;
+}
+
+/* --- PANTALLAS --- */
+.screen { display: none; animation: fadeIn 0.5s ease; }
+.screen.active { display: block; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+/* --- TEXTOS --- */
+h1 { color: var(--primary-dark); font-size: 1.8rem; margin: 0 0 10px 0; }
+.subtitle { color: #888; margin-top: 0; margin-bottom: 20px; font-size: 0.9rem; }
+.script-font { font-family: 'Pacifico', cursive; color: var(--primary); font-size: 1.8rem; }
+.error-text { color: var(--primary-dark); font-size: 0.9rem; margin-top: 10px; display: none; font-weight: bold; }
+
+/* --- JUEGOS --- */
+.games-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 20px; }
+.game-card {
+    background: white; border: 2px solid #eee; border-radius: 15px; padding: 15px;
+    text-decoration: none; color: #666; display: flex; flex-direction: column;
+    align-items: center; position: relative; transition: 0.3s;
+}
+.game-card:hover { border-color: var(--primary); transform: translateY(-3px); }
+.game-card i { font-size: 1.5rem; margin-bottom: 5px; color: var(--primary); }
+.game-card.completed { background: #e8f8f5; border-color: var(--accent); pointer-events: none; }
+.game-card.completed i { color: var(--accent); }
+.status-check {
+    position: absolute; top: 5px; right: 5px; width: 20px; height: 20px;
+    background: var(--accent); color: white; border-radius: 50%; font-size: 0.7rem;
+    display: flex; align-items: center; justify-content: center; opacity: 0; transform: scale(0); transition: 0.3s;
+}
+.game-card.completed .status-check { opacity: 1; transform: scale(1); }
+
+/* --- CAJA DE REGALO (3D) --- */
+.gift-container { margin: 30px auto; width: 100px; height: 100px; cursor: pointer; position: relative; }
+.gift-box { width: 100%; height: 100%; position: relative; }
+.gift-box::before { 
+    content: ''; position: absolute; bottom: 0; left: 0; width: 100%; height: 85%;
+    background: var(--primary-dark); border-radius: 5px;
+}
+.gift-lid { 
+    position: absolute; top: 0; left: -5%; width: 110%; height: 25%;
+    background: #ff7675; border-radius: 5px; z-index: 2; transition: all 0.5s ease;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+.gift-bow { 
+    position: absolute; top: -15px; left: 50%; transform: translateX(-50%);
+    width: 30px; height: 30px; background: gold; border-radius: 50%; z-index: 3;
+    transition: all 0.5s ease;
+}
+.gift-box::after { content: ''; position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); width: 15px; height: 85%; background: gold; z-index: 1; }
+.gift-lid::after { content: ''; position: absolute; left: 50%; top: 0; transform: translateX(-50%); width: 15px; height: 100%; background: gold; }
+
+/* Animación Apertura */
+.gift-opening .gift-lid { transform: translateY(-40px) rotate(-10deg); opacity: 0; }
+.gift-opening .gift-bow { transform: translate(-50%, -40px) rotate(-10deg); opacity: 0; }
+.animate-bounce { animation: bounce 2s infinite; }
+@keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+
+/* --- POLAROID FINAL --- */
+.polaroid { background: white; padding: 10px 10px 40px 10px; box-shadow: 0 10px 20px rgba(0,0,0,0.2); transform: rotate(-3deg); margin: 20px auto; max-width: 280px; }
+.polaroid img { width: 100%; border-radius: 3px; }
+.caption { margin-top: 15px; font-family: 'Pacifico', cursive; color: #555; }
+
+/* --- LLUVIA DE CORAZONES --- */
+#heartRainContainer {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    pointer-events: none; /* CLAVE: Permite clic a través de la lluvia */
+    z-index: 1;
+}
+.heart-rain { position: absolute; top: -10vh; animation: fall linear forwards; }
+@keyframes fall { to { transform: translateY(110vh) rotate(360deg); } }
+
+/* --- MUTE BTN --- */
+.mute-btn { position: absolute; top: 15px; right: 15px; font-size: 1.2rem; color: var(--primary); cursor: pointer; z-index: 101; }
+.progress-track { background: #eee; height: 10px; border-radius: 10px; margin: 20px 0; overflow: hidden; }
+.progress-fill { background: var(--primary); height: 100%; width: 0%; transition: width 0.5s; }
